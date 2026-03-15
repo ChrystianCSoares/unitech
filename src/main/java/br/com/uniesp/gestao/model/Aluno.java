@@ -15,7 +15,6 @@ public class Aluno {
     @Pattern(regexp = "\\d{11}", message = "ERRO: CPF Inválido! Deve ter exatamente 11 dígitos numéricos.")
     private String cpf;
 
-    // Construtor vazio exigido pelo Spring
     public Aluno() {}
 
     public Aluno(String nome, String cpf) {
