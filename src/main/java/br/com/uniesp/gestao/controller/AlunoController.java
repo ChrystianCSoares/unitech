@@ -14,7 +14,7 @@ import java.util.List;
 public class AlunoController {
 
     private final AlunoService service;
-
+    
     public AlunoController(AlunoService service) {
         this.service = service;
     }

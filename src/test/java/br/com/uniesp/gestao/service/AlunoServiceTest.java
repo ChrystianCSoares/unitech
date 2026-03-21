@@ -4,23 +4,31 @@ import br.com.uniesp.gestao.model.Aluno;
 import br.com.uniesp.gestao.repository.AlunoRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
+@SpringBootTest 
 class AlunoServiceTest {
 
-    private AlunoRepository repository;
+    @Autowired 
     private AlunoService service;
+
+    @Autowired 
+    private AlunoRepository repository;
 
     @BeforeEach
     void setUp() {
-        repository = new AlunoRepository();
-        service = new AlunoService(repository);
+        repository.deleteAll();
     }
 
     @Test
     void deveCadastrarAlunoComSucesso() {
         Aluno aluno = new Aluno("João", "12345678901");
-        Aluno salvo = service.cadastrar(aluno);
+        
+        Aluno salvo = service.cadastrar(aluno); 
 
         assertNotNull(salvo.getId());
         assertEquals("João", salvo.getNome());
@@ -30,7 +38,8 @@ class AlunoServiceTest {
     @Test
     void deveDeletarTodosOsAlunos() {
         service.cadastrar(new Aluno("Maria", "10987654321"));
-        service.deletarTudo();
+        
+        service.deletarTudo(); 
 
         assertEquals(0, service.listarAlunos().size());
     }

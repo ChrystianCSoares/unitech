@@ -16,14 +16,14 @@ public class AlunoService {
     }
 
     public Aluno cadastrar(Aluno aluno) {
-        return repository.salvar(aluno);
+        return repository.save(aluno);
     }
 
     public List<Aluno> listarAlunos() {
-        return repository.listarTodos();
+        return repository.findAll();
     }
 
     public void deletarTudo() {
-        repository.deletarTudo();
+        repository.deleteAll();
     }
 }
